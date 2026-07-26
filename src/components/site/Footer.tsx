@@ -3,213 +3,290 @@ import {
   Twitter,
   Linkedin,
   Instagram,
-  Github,
+  MapPin,
+  Phone,
+  Mail,
+  Globe,
+  ChevronRight,
 } from "lucide-react";
 
+import { HashLink } from "react-router-hash-link";
 import logo from "@/assets/logo.png";
 
 const quickLinks = [
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#contact", label: "Contact" },
+  { name: "Home", path: "/#home" },
+  { name: "About", path: "/#about" },
+  { name: "Services", path: "/#services" },
+  { name: "Courses", path: "/courses#home" },
+  { name: "Contact", path: "/#contact" },
 ];
 
 const services = [
-  "Static Websites",
-  "Dynamic Websites",
-  "Web Applications",
-  "Digital Marketing",
+  { name: "Static Website Development", path: "/#services" },
+  { name: "Dynamic Website Development", path: "/#services" },
+  { name: "Web Application Development", path: "/#services" },
+  { name: "Digital Marketing", path: "/#services" },
+  { name: "SEO Optimization", path: "/#services" },
+  { name: "Software Training", path: "/courses#home" },
 ];
-
 const socials = [
   {
     icon: Facebook,
-    label: "Facebook",
     href: "https://www.facebook.com/profile.php?id=61590247296207",
   },
   {
-    icon: Twitter,
-    label: "Twitter",
-    href: "https://x.com/likers_2026",
+    icon: Instagram,
+    href: "https://www.instagram.com/likers_2026/",
   },
   {
     icon: Linkedin,
-    label: "LinkedIn",
     href: "https://www.linkedin.com/in/liker-s-software-solutions-3b4496411/",
   },
   {
-    icon: Instagram,
-    label: "Instagram",
-    href: "https://www.instagram.com/likers_2026/",
+    icon: Twitter,
+    href: "https://x.com/likers_2026",
   },
-  // {
-  //   icon: Github,
-  //   label: "GitHub",
-  //   href: "https://github.com/dhanasara321",
-  // },
 ];
 
 export const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-[#081F5C] text-white">
 
       {/* Main Footer */}
-      <div className="container py-16 grid md:grid-cols-2 lg:grid-cols-4 gap-10">
 
-        {/* Company */}
-        <div>
+      <div className="max-w-7xl mx-auto px-6 py-14">
 
-          <div className="flex items-center gap-3 mb-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">
 
-            <div className="h-12 w-12 overflow-hidden rounded-xl bg-white shadow-glow flex items-center justify-center">
-              <img
-                src={logo}
-                alt="Liker's Software Solution"
-                className="h-full w-full object-cover"
-              />
+          {/* Company */}
+
+          <div>
+
+            <div className="flex items-center gap-4 mb-6">
+
+              <div className="w-14 h-14 rounded-xl overflow-hidden bg-white p-1">
+
+                <img
+                  src={logo}
+                  alt="Liker's Software Solution"
+                  className="w-full h-full object-contain"
+                />
+
+              </div>
+
+              <div>
+
+                <h2 className="text-2xl font-bold">
+
+                  Liker's
+
+                </h2>
+
+                <p className="text-xs uppercase tracking-widest text-blue-200">
+
+                  Software Solution
+
+                </p>
+
+              </div>
+
             </div>
 
-            <div className="leading-tight">
-              <div className="font-display font-bold text-lg">
-                Liker's
-              </div>
+            <p className="text-white/70 text-sm leading-7 mb-6 max-w-[260px]">
 
-              <div className="text-[10px] uppercase tracking-wider text-primary-foreground/70">
-                Software Solution
-              </div>
+              Empowering businesses and students through innovative software
+              development, digital marketing, web applications, and
+              industry-oriented computer training.
+
+            </p>
+
+            {/* Social Icons */}
+
+            <div className="flex gap-4">
+
+              {socials.map((social, index) => (
+                <a
+                  key={index}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-11 h-11 rounded-xl border border-white/20 bg-white/10 hover:bg-white hover:text-[#081F5C] transition-all duration-300 flex items-center justify-center"
+                >
+                  <social.icon size={18} />
+                </a>
+              ))}
+
             </div>
 
           </div>
 
-          <p className="text-sm text-primary-foreground/70 leading-relaxed mb-5">
-            Helping businesses grow online with beautiful websites,
-            powerful web apps, and result-driven digital marketing.
-          </p>
+          {/* Quick Links */}
 
-          {/* Social Icons */}
-          <div className="flex gap-3">
+          <div>
 
-            {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.label}
-                className="h-10 w-10 rounded-lg bg-primary-foreground/10 border border-primary-foreground/15 flex items-center justify-center hover:bg-primary-foreground hover:text-primary hover:scale-110 transition-all duration-300"
-              >
-                <s.icon className="h-4 w-4" />
-              </a>
-            ))}
+            <h3 className="text-xl font-semibold mb-6">
+
+              Quick Links
+
+            </h3>
+
+            <ul className="space-y-3">
+
+              {quickLinks.map((link) => (
+
+                <li key={link.name}>
+
+                  <HashLink
+  smooth
+  to={link.path}
+  className="flex items-center gap-2 text-white/70 hover:text-white transition duration-300"
+>
+
+                    <ChevronRight size={16} />
+
+                    {link.name}
+
+                  </HashLink>
+
+                </li>
+
+              ))}
+
+            </ul>
 
           </div>
-        </div>
 
-        {/* Quick Links */}
-        <div>
+          {/* Services */}
 
-          <h3 className="font-display font-semibold text-base mb-4">
-            Quick Links
-          </h3>
+          <div>
 
-          <ul className="space-y-2.5">
+            <h3 className="text-xl font-semibold mb-6">
 
-            {quickLinks.map((l) => (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-base"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
+              Our Services
 
-          </ul>
+            </h3>
 
-        </div>
+        <ul className="space-y-3">
+  {services.map((service) => (
+    <li key={service.name}>
+      <HashLink
+  smooth
+  to={service.path}
+        className="flex items-center gap-2 text-white/70 hover:text-white transition"
+      >
+        <ChevronRight size={15} />
+        {service.name}
+      </HashLink>
+    </li>
+  ))}
+</ul>
 
-        {/* Services */}
-        <div>
+          </div>
 
-          <h3 className="font-display font-semibold text-base mb-4">
-            Services
-          </h3>
+{/* Contact */}
 
-          <ul className="space-y-2.5">
+<div>
 
-            {services.map((s) => (
-              <li key={s}>
-                <a
-                  href="#services"
-                  className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-base"
-                >
-                  {s}
-                </a>
-              </li>
-            ))}
+  <h3 className="text-xl font-semibold mb-6">
+    Contact Us
+  </h3>
 
-          </ul>
+  <div className="space-y-4">
 
-        </div>
+    {/* Location */}
+    <a
+      href="https://maps.google.com/?q=Chennai,Tamil+Nadu,India"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex gap-3 text-white/70 hover:text-white transition"
+    >
+      <MapPin className="text-blue-300 mt-1" size={20} />
+      <span>Chennai, Tamil Nadu, India</span>
+    </a>
 
-        {/* Contact */}
-        <div>
+    {/* Phone */}
+    <a
+      href="tel:+918939650715"
+      className="flex gap-3 text-white/70 hover:text-white transition"
+    >
+      <Phone className="text-blue-300 mt-1" size={20} />
+      <span>+91 8939650715</span>
+    </a>
 
-          <h3 className="font-display font-semibold text-base mb-4">
-            Get in Touch
-          </h3>
+    {/* Email */}
+    <a
+      href="mailto:likerssoftwaresolutions@gmail.com"
+      className="flex gap-3 text-white/70 hover:text-white transition break-all"
+    >
+      <Mail className="text-blue-300 mt-1" size={20} />
+      <span>likerssoftwaresolutions@gmail.com</span>
+    </a>
 
-          <ul className="space-y-3 text-sm text-primary-foreground/70">
+    {/* Website */}
+    <a
+      href="https://www.likerssoftwaresolutions.com"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex gap-3 text-white/70 hover:text-white transition"
+    >
+      <Globe className="text-blue-300 mt-1" size={20} />
+      <span>www.likerssoftwaresolutions.com</span>
+    </a>
 
-            <li>
-              Chennai, Tamil Nadu, India
-            </li>
+  </div>
 
-            <li>
-              +91 0000000000
-            </li>
+</div>
+</div> {/* End Grid */}
 
-            <li>
-              likerssoftwaresolutions@gmail.com
-            </li>
+</div> {/* End Main Footer Container */}
 
-            <li>
-              www.likerssoftware.com
-            </li>
-
-          </ul>
-
-        </div>
-
-      </div>
+{/* Bottom Footer */}
+{/* <div className="border-t border-white/10"></div> */}
 
       {/* Bottom Footer */}
-      <div className="border-t border-primary-foreground/10">
 
-        <div className="container py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="border-t border-white/10">
 
-          <p className="text-xs text-primary-foreground/60 text-center sm:text-left">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col lg:flex-row items-center justify-between gap-4">
+
+          <p className="text-sm text-white/60 text-center lg:text-left">
+
             © {new Date().getFullYear()} Liker's Software Solution.
-            All rights reserved.
+            All Rights Reserved.
+
           </p>
 
-          <div className="flex gap-5 text-xs text-primary-foreground/60">
+          <p className="text-sm text-white/60 text-center">
 
-            <a
-              href="#"
-              className="hover:text-primary-foreground transition-base"
+            Designed & Developed by{" "}
+
+            <span className="text-blue-300 font-semibold">
+
+              Liker's Software Solution
+
+            </span>
+
+          </p>
+
+          <div className="flex gap-6 text-sm">
+
+           <HashLink smooth to="/privacy"
+              className="text-white/60 hover:text-white transition"
             >
               Privacy Policy
-            </a>
+            </HashLink>
 
-            <a
-              href="#"
-              className="hover:text-primary-foreground transition-base"
+          <HashLink smooth to="/terms"
+              className="text-white/60 hover:text-white transition"
             >
-              Terms of Service
-            </a>
+              Terms
+            </HashLink>
+
+            <HashLink smooth to="/courses#home"
+              className="text-white/60 hover:text-white transition"
+            >
+              Courses
+            </HashLink>
 
           </div>
 
@@ -220,3 +297,5 @@ export const Footer = () => {
     </footer>
   );
 };
+
+export default Footer;

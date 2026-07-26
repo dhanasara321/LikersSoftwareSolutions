@@ -1,16 +1,42 @@
 import { Mail, MapPin, Phone, Globe, Send } from "lucide-react";
 import { useForm, ValidationError } from "@formspree/react";
-
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 
 const contacts = [
-  { icon: MapPin, label: "Location", value: "Chennai, Tamil Nadu, India" },
-  { icon: Phone, label: "Phone", value: "+91 0000000000" },
-  { icon: Mail, label: "Email", value: "likerssoftwaresolutions@gmail.com" },
-  { icon: Globe, label: "Website", value: "www.likerssoftware.com" },
+  {
+    icon: MapPin,
+    label: "Location",
+    value: "Chennai, Tamil Nadu, India",
+    link: "https://maps.google.com/?q=Chennai,Tamil+Nadu,India",
+  },
+  {
+    icon: Phone,
+    label: "Phone",
+    value: "+91 8939650715",
+    link: "tel:+918939650715",
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "likerssoftwaresolutions@gmail.com",
+    link: "mailto:likerssoftwaresolutions@gmail.com",
+  },
+  {
+    icon: Globe,
+    label: "Website",
+    value: "www.likerssoftwaresolutions.com",
+    link: "https://www.likerssoftwaresolutions.com",
+  },
 ];
 
 export const Contact = () => {
@@ -83,10 +109,14 @@ export const Contact = () => {
                   <div className="text-xs uppercase tracking-wider text-muted-foreground font-semibold">
                     {c.label}
                   </div>
-
-                  <div className="text-foreground font-medium mt-1 break-words">
-                    {c.value}
-                  </div>
+<a
+  href={c.link}
+  target={c.label === "Website" || c.label === "Location" ? "_blank" : undefined}
+  rel="noopener noreferrer"
+  className="text-foreground font-medium mt-1 break-words hover:text-primary transition-colors duration-300"
+>
+  {c.value}
+</a>
 
                 </div>
               </div>
@@ -102,63 +132,70 @@ export const Contact = () => {
           >
 
             {/* Name & Email */}
-            <div className="grid sm:grid-cols-2 gap-5 mb-5">
+<div className="grid md:grid-cols-2 gap-5 mb-5">
 
-              <div className="space-y-2">
+  <div className="space-y-2">
+    <Label htmlFor="name">Name</Label>
+    <Input
+      id="name"
+      type="text"
+      name="name"
+      required
+      placeholder="Your Full Name"
+    />
+  </div>
 
-                <Label htmlFor="name">
-                  Name
-                </Label>
+  <div className="space-y-2">
+    <Label htmlFor="email">Email</Label>
+    <Input
+      id="email"
+      type="email"
+      name="email"
+      required
+      placeholder="example@gmail.com"
+    />
+    <ValidationError
+      prefix="Email"
+      field="email"
+      errors={state.errors}
+    />
+  </div>
 
-                <Input
-                  id="name"
-                  type="text"
-                  name="name"
-                  required
-                  placeholder="Your full name"
-                />
+  <div className="space-y-2 md:col-span-2">
+    <Label htmlFor="phone">Mobile Number</Label>
+    <Input
+      id="phone"
+      type="tel"
+      name="phone"
+      required
+      placeholder="+91 8939650715"
+    />
+  </div>
 
-              </div>
-
-              <div className="space-y-2">
-
-                <Label htmlFor="email">
-                  Email
-                </Label>
-
-                <Input
-                  id="email"
-                  type="email"
-                  name="email"
-                  required
-                  placeholder="example@gmail.com"
-                />
-
-                <ValidationError
-                  prefix="Email"
-                  field="email"
-                  errors={state.errors}
-                />
-
-              </div>
-
-            </div>
-
-            {/* Subject */}
+</div>
             <div className="space-y-2 mb-5">
+  <Label htmlFor="service">
+    Service Required
+  </Label>
 
-              <Label htmlFor="subject">
-                Subject
-              </Label>
-
-              <Input
-                id="subject"
-                type="text"
-                name="subject"
-                placeholder="How can we help?"
-              />
-
-            </div>
+  <select
+    id="service"
+    name="service"
+    required
+    className="w-full h-11 rounded-lg border border-input bg-background px-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+  >
+    <option value="">Select a Service</option>
+    <option>Static Website Development</option>
+    <option>Dynamic Website Development</option>
+    <option>Web Application Development</option>
+    <option>E-Commerce Website</option>
+    <option>SEO Services</option>
+    <option>Digital Marketing</option>
+    <option>Software Training</option>
+    <option>Website Maintenance</option>
+    <option>Other</option>
+  </select>
+</div>
 
             {/* Message */}
             <div className="space-y-2 mb-6">

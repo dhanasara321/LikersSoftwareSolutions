@@ -9,6 +9,8 @@ import { Testimonials } from "@/components/site/Testimonials";
 import { CTA } from "@/components/site/CTA";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
+import WhatsAppButton from "@/components/site/WhatsAppButton";
+// import CoursesPage from "@/components/site/CoursesPage";
 
 const Index = () => {
   useEffect(() => {
@@ -47,10 +49,12 @@ const Index = () => {
       <Services />
       <WhyChooseUs />
       {/* <Portfolio /> */}
+     {/* <CoursesPage /> */}
       <Testimonials />
       <CTA />
       <Contact />
       <Footer />
+      <WhatsAppButton />
     </main>
   );
 };
