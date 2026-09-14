@@ -2,7 +2,7 @@ import { Quote, Star } from "lucide-react";
 
 const testimonials = [
  {
-  name: "Dhana Lakshmi",
+  name: "*",
   role: "Founder",
   text: (
     <>
