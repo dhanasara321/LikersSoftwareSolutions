@@ -211,6 +211,13 @@ export const Footer = () => {
     >
       <Phone className="text-blue-300 mt-1" size={20} />
       <span>+91 8939650715</span>
+    </a>   
+     <a
+      href="tel:++918248269823"
+      className="flex gap-3 text-white/70 hover:text-white transition"
+    >
+      <Phone className="text-blue-300 mt-1" size={20} />
+      <span>+91 8248269823</span>
     </a>
 
     {/* Email */}

@@ -47,6 +47,7 @@ const Index = () => {
       <Hero />
       <About />
       <Services />
+      
       <WhyChooseUs />
       {/* <Portfolio /> */}
      {/* <CoursesPage /> */}

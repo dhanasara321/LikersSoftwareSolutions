@@ -53,8 +53,8 @@ const HeroSection: React.FC = () => {
           <span className="block text-3xl sm:text-3xl md:text-5xl lg:text-6xl">
             Build Your Future in
           </span>
-
-          <span className="block mt-2 text-blue-300 text-3xl sm:text-3xl md:text-5xl lg:text-6xl">
+        
+        <span className="block mt-2 text-blue-300 text-3xl sm:text-3xl md:text-5xl lg:text-6xl">
             Information Technology
           </span>
         </h1>

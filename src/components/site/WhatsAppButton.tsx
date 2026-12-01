@@ -26,7 +26,7 @@ export default function WhatsAppButton() {
         <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-30"></span>
 
         {/* WhatsApp Button */}
-        <div className="relative w-16 h-16 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300">
+        <div className="relative w-16 h-16 rounded-full bg-[#25D366]  flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300">
           <FaWhatsapp className="text-[38px]" />
         </div>
 
