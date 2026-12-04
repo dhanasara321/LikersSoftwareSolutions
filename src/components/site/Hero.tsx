@@ -1,445 +1,135 @@
-import { ArrowRight, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-export const Hero = () => {
-  const words = "Liker's Software Solutions";
+import { CONFIRMED_STATS } from "@/data/site";
+import { Button } from "./Button";
+import { BraceFallback } from "./BraceFallback";
+import { Reveal } from "./Reveal";
+import { SectionLink } from "./SectionLink";
 
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+const BraceScene = lazy(() => import("@/three/BraceScene"));
 
-  /* ==========================================
-     TYPEWRITER ANIMATION
-  ========================================== */
+function supportsWebGL() {
+  try {
+    const canvas = document.createElement("canvas");
+    return Boolean(
+      canvas.getContext("webgl2") || canvas.getContext("webgl"),
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function Hero() {
+  const [show3D, setShow3D] = useState(false);
+
   useEffect(() => {
-    let timeout: ReturnType<typeof setTimeout>;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!supportsWebGL()) return;
 
-    if (!isDeleting && displayText.length < words.length) {
-      timeout = setTimeout(() => {
-        setDisplayText(words.slice(0, displayText.length + 1));
-      }, 90);
-    } else if (!isDeleting && displayText.length === words.length) {
-      timeout = setTimeout(() => {
-        setIsDeleting(true);
-      }, 2200);
-    } else if (isDeleting && displayText.length > 0) {
-      timeout = setTimeout(() => {
-        setDisplayText(words.slice(0, displayText.length - 1));
-      }, 45);
-    } else if (isDeleting && displayText.length === 0) {
-      timeout = setTimeout(() => {
-        setIsDeleting(false);
-      }, 600);
-    }
-
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting]);
+    const timer = window.setTimeout(() => setShow3D(true), 140);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return (
-    <section
-      id="home"
-      className="
-        relative
-        min-h-[100svh]
-        w-full
-        overflow-hidden
-        flex
-        items-center
-        bg-[#061A3A]
-      "
-    >
+    <section id="home" className="relative overflow-hidden pt-28 md:pt-32">
+      <div className="container-editorial">
+        <div className="grid min-h-[calc(100svh-8rem)] items-center gap-10 pb-12 lg:grid-cols-12 lg:gap-6 lg:pb-16">
+          <div className="relative z-10 min-w-0 lg:col-span-7">
+            <Reveal>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-ink/60">
+                <span className="mr-3 inline-block h-1.5 w-1.5 bg-signal align-middle" />
+                Chennai, India · Software studio
+              </p>
+            </Reveal>
 
-      {/* =====================================================
-          FULL SCREEN BACKGROUND VIDEO
-      ====================================================== */}
-      <div className="absolute inset-0 z-0">
+            <Reveal delay={0.05}>
+              <h1 className="mt-6 max-w-[13ch] text-balance font-serif text-[clamp(3.5rem,7.6vw,7.6rem)] leading-[0.88] tracking-[-0.035em] text-ink">
+                Software,
+                <br />
+                built to <em className="italic text-signal">hold.</em>
+              </h1>
+            </Reveal>
 
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          className="
-            absolute
-            inset-0
-            w-full
-            h-full
-            object-cover
-            object-center
-          "
-        >
-          <source
-            src="/hero-video.mp4"
-            type="video/mp4"
-          />
+            <Reveal delay={0.1}>
+              <p className="mt-7 max-w-xl text-pretty text-[1.0625rem] leading-7 text-ink/65">
+                Liker&apos;s Software Solutions designs and builds websites,
+                web applications and digital products in Chennai — and trains
+                the people who will build the next ones.
+              </p>
+            </Reveal>
 
-          Your browser does not support the video tag.
-        </video>
+            <Reveal delay={0.15}>
+              <div className="mt-9 flex flex-wrap gap-3">
+                <Button asChild size="lg">
+                  <SectionLink to="/#contact">
+                    Start a project
+                    <ArrowUpRight
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  </SectionLink>
+                </Button>
+                <Button asChild size="lg" variant="secondary">
+                  <Link to="/work">
+                    See our work
+                    <ArrowUpRight
+                      className="h-4 w-4"
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </Button>
+              </div>
+            </Reveal>
 
-        {/* Dark blue overlay */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-[#061A3A]/30
-          "
-        />
-
-        {/* Gradient overlay */}
-        <div
-          className="
-            absolute
-            inset-0
-            bg-gradient-to-r
-            from-[#04142F]/95
-            via-[#081F5C]/70
-            to-[#081F5C]/45
-          "
-        />
-
-        {/* Bottom gradient */}
-        <div
-          className="
-            absolute
-            inset-x-0
-            bottom-0
-            h-48
-            bg-gradient-to-t
-            from-[#061A3A]
-            to-transparent
-          "
-        />
-
-      </div>
-
-
-      {/* =====================================================
-          PREMIUM LIGHT EFFECTS
-      ====================================================== */}
-
-      <div
-        className="
-          absolute
-          -top-32
-          -right-32
-          w-96
-          h-96
-          rounded-full
-          bg-blue-500/20
-          blur-3xl
-          animate-pulse
-          pointer-events-none
-        "
-      />
-
-      <div
-        className="
-          absolute
-          -bottom-32
-          -left-32
-          w-96
-          h-96
-          rounded-full
-          bg-cyan-400/10
-          blur-3xl
-          pointer-events-none
-        "
-      />
-
-
-      {/* =====================================================
-          HERO CONTENT
-      ====================================================== */}
-
-      <div
-        className="
-          container
-          relative
-          z-10
-          w-full
-          pt-28
-          pb-20
-          sm:pt-32
-          sm:pb-24
-          lg:pt-36
-          lg:pb-28
-        "
-      >
-
-      <div
-  className="
-    max-w-2xl
-    lg:max-w-[680px]
-    text-center
-    lg:text-left
-    animate-fade-in-up
-  "
->
-
-          {/* =================================================
-              BADGE
-          ================================================= */}
-
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2
-              px-3
-              sm:px-4
-              py-1.5
-              rounded-full
-              bg-white/10
-              backdrop-blur-md
-              border
-              border-white/20
-              text-white/90
-              text-xs
-              sm:text-sm
-              font-medium
-              mb-5
-            "
-          >
-            <Sparkles
-              className="
-                h-4
-                w-4
-                text-blue-300
-              "
-            />
-
-            Trusted IT Solutions Partner
+            <Reveal delay={0.2}>
+              <dl className="mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/15 pt-6 sm:grid-cols-4">
+                {CONFIRMED_STATS.map((stat) => (
+                  <div key={stat.label}>
+                    <dt className="text-[9px] uppercase tracking-[0.16em] text-ink/60">
+                      {stat.label}
+                    </dt>
+                    <dd className="mt-1 font-serif text-3xl leading-none text-ink">
+                      {stat.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
           </div>
 
-
-          {/* =================================================
-              MAIN HEADING
-          ================================================= */}
-
-          <h1
-  className="
-    font-display
-    font-extrabold
-    tracking-tight
-    leading-[1.08]
-    text-white
-
-    text-[2.3rem]
-    sm:text-4xl
-    md:text-5xl
-    lg:text-[3.4rem]
-    xl:text-[3.8rem]
-
-    min-h-[90px]
-    sm:min-h-[100px]
-    md:min-h-[110px]
-    lg:min-h-[120px]
-
-    mb-4
-  "
->
-  <span
-    className="
-      bg-gradient-to-r
-      from-white
-      via-blue-200
-      to-blue-400
-      bg-clip-text
-      text-transparent
-    "
-  >
-    {displayText}
-  </span>
-
-  <span className="ml-1 text-blue-400 animate-pulse">
-    |
-  </span>
-</h1>
-
-
-          {/* =================================================
-              TAGLINE
-          ================================================= */}
-
-         <p
-  className="
-    text-base
-    sm:text-lg
-    md:text-xl
-    lg:text-[1.25rem]
-    font-semibold
-    text-white/90
-    mb-3
-  "
->
-  Build Your Digital Presence With Us
-</p>
-
-
-          {/* =================================================
-              DESCRIPTION
-          ================================================= */}
-
-<p
-  className="
-    max-w-xl
-    mx-auto
-    lg:mx-0
-    text-sm
-    sm:text-[15px]
-    md:text-base
-    lg:text-[16px]
-    text-blue-100/75
-    leading-6
-    mb-6
-  "
->
-  We create modern websites, powerful web applications, custom software
-  and digital solutions that help businesses grow, connect and succeed online.
-</p>
-
-
-          {/* =================================================
-              CTA BUTTONS
-          ================================================= */}
-
-<div
-  className="
-    flex
-    flex-col
-    sm:flex-row
-    items-center
-    justify-center
-    lg:justify-start
-    gap-3
-  "
->
-  <Button
-    asChild
-    variant="hero"
-    size="xl"
-    className="
-      w-full
-      sm:w-auto
-      min-w-[145px]
-      h-11
-      px-5
-      text-sm
-      shadow-xl
-      shadow-blue-950/40
-      hover:scale-105
-      transition-transform
-    "
-  >
-    <a href="#services">
-      Get Started
-      <ArrowRight className="h-4 w-4" />
-    </a>
-  </Button>
-
-  <Button
-    asChild
-    variant="outline-light"
-    size="xl"
-    className="
-      w-full
-      sm:w-auto
-      min-w-[145px]
-      h-11
-      px-5
-      text-sm
-      backdrop-blur-md
-      bg-white/5
-      hover:bg-white/10
-    "
-  >
-    <a href="#contact">
-      Contact Us
-    </a>
-  </Button>
-</div>
-
-
-          {/* =================================================
-              TRUST POINTS
-          ================================================= */}
-
           <div
-            className="
-              mt-8
-              flex
-              flex-wrap
-              items-center
-              justify-center
-              lg:justify-start
-              gap-x-5
-              gap-y-2
-              text-xs
-              sm:text-sm
-              text-blue-100/60
-            "
+            aria-hidden="true"
+            className="relative min-w-0 lg:col-span-5 lg:col-start-8"
           >
+            <div className="relative mx-auto aspect-square w-full min-w-0 max-w-[34rem] overflow-hidden">
+              <div className="absolute inset-[12%] rounded-full bg-ink/[0.025] blur-3xl" />
 
-            <span>
-              ✓ Modern Technology
-            </span>
+              <Suspense fallback={<BraceFallback />}>
+                {show3D ? <BraceScene /> : <BraceFallback />}
+              </Suspense>
 
-            <span>
-              ✓ Business-Focused Solutions
-            </span>
-
-            <span>
-              ✓ Professional Support
-            </span>
-
+              <div className="absolute bottom-1 left-1/2 flex -translate-x-1/2 items-center gap-2 text-[9px] uppercase tracking-[0.2em] text-ink/60">
+                <span className="h-1 w-1 bg-signal" />
+                {show3D ? "Move to rotate" : "Static frame"}
+              </div>
+            </div>
           </div>
-
         </div>
 
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-ink/15 py-5 text-[9px] uppercase tracking-[0.18em] text-ink/60">
+          <span>Websites</span>
+          <span>Web applications</span>
+          <span>E-commerce</span>
+          <span>SEO</span>
+          <span>Training</span>
+          <span className="ml-auto hidden items-center gap-2 md:flex">
+            Scroll to explore
+            <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
+          </span>
+        </div>
       </div>
-
-
-      {/* =====================================================
-          SCROLL INDICATOR
-      ====================================================== */}
-
-      <div
-        className="
-          absolute
-          bottom-6
-          left-1/2
-          -translate-x-1/2
-          z-20
-          hidden
-          sm:flex
-          flex-col
-          items-center
-          gap-2
-          text-white/50
-          text-[10px]
-          uppercase
-          tracking-[0.2em]
-        "
-      >
-
-        <span>
-          Scroll
-        </span>
-
-        <div
-          className="
-            w-px
-            h-8
-            bg-gradient-to-b
-            from-white/60
-            to-transparent
-            animate-pulse
-          "
-        />
-
-      </div>
-
     </section>
   );
-};
+}

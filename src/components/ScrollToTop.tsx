@@ -1,32 +1,29 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const ScrollToTop = () => {
+import { ScrollTrigger } from "@/lib/gsap";
+import { scrollTo } from "@/lib/scroll";
+
+/**
+ * Resets scroll on route changes and jumps to in-page anchors with the
+ * fixed header offset.
+ */
+export default function ScrollToTop() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (hash) {
-      // Wait until page renders, then scroll to section
-      setTimeout(() => {
-        const element = document.querySelector(hash);
+    const timer = window.setTimeout(() => {
+      if (hash) {
+        scrollTo(hash, { offset: -96 });
+      } else {
+        scrollTo(0, { immediate: true });
+      }
 
-        if (element) {
-          element.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      }, 100);
-    } else {
-      window.scrollTo({
-        top: 0,
-        left: 0,
-        behavior: "smooth",
-      });
-    }
+      ScrollTrigger.refresh();
+    }, 90);
+
+    return () => window.clearTimeout(timer);
   }, [pathname, hash]);
 
   return null;
-};
-
-export default ScrollToTop;
+}

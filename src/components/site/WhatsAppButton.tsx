@@ -1,36 +1,18 @@
-import { FaWhatsapp } from "react-icons/fa";
+import { MessageCircle } from "lucide-react";
 
-const phoneNumber = "918939650715";
-
-const message = encodeURIComponent(
-  "Hello Liker's Software Solution, I would like to know more about your services."
-);
+import { SITE } from "@/data/site";
 
 export default function WhatsAppButton() {
   return (
     <a
-      href={`https://wa.me/${phoneNumber}?text=${message}`}
+      href={SITE.whatsapp}
       target="_blank"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-[9999] flex items-center gap-3 group"
+      aria-label="Chat with Liker's Software Solutions on WhatsApp"
+      className="group fixed bottom-5 right-5 z-40 inline-flex h-12 items-center gap-2 rounded-[2px] border border-ink/15 bg-paper px-4 text-[11px] font-medium uppercase tracking-[0.12em] text-ink shadow-[0_12px_40px_-16px_rgba(13,17,23,0.45)] transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-signal focus-visible:ring-offset-2 focus-visible:ring-offset-paper"
     >
-      {/* Hover Text */}
-      <span className="hidden md:block bg-white text-[#081F5C] px-4 py-2 rounded-full shadow-xl text-sm font-semibold whitespace-nowrap opacity-0 translate-x-3 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
-        Chat with us
-      </span>
-
-      {/* Button */}
-      <div className="relative">
-
-        {/* Pulse Effect */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-30"></span>
-
-        {/* WhatsApp Button */}
-        <div className="relative w-16 h-16 rounded-full bg-[#25D366]  flex items-center justify-center shadow-2xl hover:scale-110 transition-all duration-300">
-          <FaWhatsapp className="text-[38px]" />
-        </div>
-
-      </div>
+      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+      <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );
 }

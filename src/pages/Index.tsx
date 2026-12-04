@@ -1,63 +1,33 @@
-import { useEffect } from "react";
-import { Navbar } from "@/components/site/Navbar";
+import { PageShell } from "@/components/site/PageShell";
+import { Intro } from "@/components/site/Intro";
 import { Hero } from "@/components/site/Hero";
-import { About } from "@/components/site/About";
 import { Services } from "@/components/site/Services";
-import { WhyChooseUs } from "@/components/site/WhyChooseUs";
-// import { Portfolio } from "@/components/site/Portfolio";
-import { Testimonials } from "@/components/site/Testimonials";
-import { CTA } from "@/components/site/CTA";
+import { WorkPreview } from "@/components/site/WorkPreview";
+import { Studio } from "@/components/site/Studio";
+import { CoursesTeaser } from "@/components/site/CoursesTeaser";
 import { Contact } from "@/components/site/Contact";
-import { Footer } from "@/components/site/Footer";
-import WhatsAppButton from "@/components/site/WhatsAppButton";
-// import CoursesPage from "@/components/site/CoursesPage";
+import { useSeo } from "@/lib/seo";
 
-const Index = () => {
-  useEffect(() => {
-    document.title = "Liker's Software Solution";
-    
-    const setMeta = (name: string, content: string) => {
-      let el = document.querySelector(`meta[name="${name}"]`);
-      if (!el) {
-        el = document.createElement("meta");
-        el.setAttribute("name", name);
-        document.head.appendChild(el);
-      }
-      el.setAttribute("content", content);
-    };
-
-    setMeta(
-      "description",
-      "Liker's Software Solution — Chennai-based IT company offering static & dynamic websites, web app development, and SEO/digital marketing services."
-    );
-
-    // Canonical
-    let link = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
-    if (!link) {
-      link = document.createElement("link");
-      link.rel = "canonical";
-      document.head.appendChild(link);
-    }
-    link.href = window.location.origin + "/";
-  }, []);
+export default function Index() {
+  useSeo({
+    title:
+      "Liker's Software Solutions — Software, web applications & training in Chennai",
+    description:
+      "Liker's Software Solutions is a Chennai-based software studio building websites, web applications and digital products — plus hands-on software training.",
+    path: "/",
+  });
 
   return (
-    <main className="min-h-screen bg-background">
-      <Navbar />
-      <Hero />
-      <About />
-      <Services />
-      
-      <WhyChooseUs />
-      {/* <Portfolio /> */}
-     {/* <CoursesPage /> */}
-      <Testimonials />
-      <CTA />
-      <Contact />
-      <Footer />
-      <WhatsAppButton />
-    </main>
+    <>
+      <Intro />
+      <PageShell>
+        <Hero />
+        <Services />
+        <WorkPreview />
+        <Studio />
+        <CoursesTeaser />
+        <Contact />
+      </PageShell>
+    </>
   );
-};
-
-export default Index;
+}
